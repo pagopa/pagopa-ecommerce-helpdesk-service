@@ -1,5 +1,6 @@
 package it.pagopa.ecommerce.helpdesk.configurations
 
+import it.pagopa.ecommerce.commons.client.WebClientTransport
 import it.pagopa.ecommerce.commons.utils.ConfidentialDataManager
 import it.pagopa.generated.pdv.v1.ApiClient
 import it.pagopa.generated.pdv.v1.api.TokenApi
@@ -16,23 +17,37 @@ class WebClientsConfig {
     fun personalDataVaultApiClientEmail(
         @Value("\${confidentialDataManager.personalDataVaultEmail.apiKey}")
         personalDataVaultApiKey: String,
-        @Value("\${confidentialDataManager.personalDataVault.apiBasePath}") apiBasePath: String
-    ): TokenApi {
-        val pdvApiClient = ApiClient()
-        pdvApiClient.setApiKey(personalDataVaultApiKey)
-        pdvApiClient.basePath = apiBasePath
-        return TokenApi(pdvApiClient)
-    }
+        @Value("\${confidentialDataManager.personalDataVault.apiBasePath}") apiBasePath: String,
+        @Value("\${confidentialDataManager.personalDataVault.readTimeout}") readTimeout: Int,
+        @Value("\${confidentialDataManager.personalDataVault.connectionTimeout}")
+        connectionTimeout: Int
+    ): TokenApi =
+        personalDataVaultApi(personalDataVaultApiKey, apiBasePath, readTimeout, connectionTimeout)
 
     @Bean
     @Qualifier("pdv-fiscal-code-client")
     fun personalDataVaultApiClientFiscalCode(
         @Value("\${confidentialDataManager.personalDataVaultFiscalCode.apiKey}")
         personalDataVaultApiKey: String,
-        @Value("\${confidentialDataManager.personalDataVault.apiBasePath}") apiBasePath: String
+        @Value("\${confidentialDataManager.personalDataVault.apiBasePath}") apiBasePath: String,
+        @Value("\${confidentialDataManager.personalDataVault.readTimeout}") readTimeout: Int,
+        @Value("\${confidentialDataManager.personalDataVault.connectionTimeout}")
+        connectionTimeout: Int
+    ): TokenApi =
+        personalDataVaultApi(personalDataVaultApiKey, apiBasePath, readTimeout, connectionTimeout)
+
+    private fun personalDataVaultApi(
+        apiKey: String,
+        apiBasePath: String,
+        readTimeout: Int,
+        connectionTimeout: Int
     ): TokenApi {
-        val pdvApiClient = ApiClient()
-        pdvApiClient.setApiKey(personalDataVaultApiKey)
+        val webClient =
+            ApiClient.buildWebClientBuilder()
+                .clientConnector(WebClientTransport.connector(readTimeout, connectionTimeout))
+                .build()
+        val pdvApiClient = ApiClient(webClient)
+        pdvApiClient.setApiKey(apiKey)
         pdvApiClient.basePath = apiBasePath
         return TokenApi(pdvApiClient)
     }

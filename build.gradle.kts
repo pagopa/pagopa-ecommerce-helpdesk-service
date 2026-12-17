@@ -21,7 +21,7 @@ plugins {
 }
 
 // eCommerce commons library version
-val ecommerceCommonsVersion = "3.13.0"
+val ecommerceCommonsVersion = "3.15.2-CHK-5182-add-http-client-factory-method-SNAPSHOT-07a8dab"
 
 // eCommerce commons library git ref (by default tag)
 val ecommerceCommonsGitRef = ecommerceCommonsVersion

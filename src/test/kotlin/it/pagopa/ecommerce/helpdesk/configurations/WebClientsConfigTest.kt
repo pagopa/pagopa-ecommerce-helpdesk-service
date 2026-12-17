@@ -12,7 +12,9 @@ class WebClientsConfigTest {
         Assertions.assertDoesNotThrow {
             webClientsConfig.personalDataVaultApiClientEmail(
                 apiBasePath = "localhost",
-                personalDataVaultApiKey = "personal-data-vault-key"
+                personalDataVaultApiKey = "personal-data-vault-key",
+                readTimeout = 1000,
+                connectionTimeout = 1000
             )
         }
     }
@@ -22,7 +24,9 @@ class WebClientsConfigTest {
         Assertions.assertDoesNotThrow {
             webClientsConfig.personalDataVaultApiClientFiscalCode(
                 apiBasePath = "localhost",
-                personalDataVaultApiKey = "personal-data-vault-key"
+                personalDataVaultApiKey = "personal-data-vault-key",
+                readTimeout = 1000,
+                connectionTimeout = 1000
             )
         }
     }
